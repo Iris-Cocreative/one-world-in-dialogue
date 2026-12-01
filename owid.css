@@ -1,0 +1,99 @@
+/* ==========================================================================
+   One World in Dialogue · product layer · on Trellis 0.11 (vendor/trellis,
+   see SOURCE.txt). Knobs only, colors as seeds.
+
+   The root is OWiD itself: the violet of the logo's rule, Lato for running
+   text (as the old site), Ubuntu for headings (the logo's face), a warm
+   paper. Each event family the site archives keeps its own look as a scope,
+   so the pages stay recognizable while sharing one foundation:
+
+     night     the star-field bands (about, donate, footer)          always dark
+     assisi    the Assisi pilgrimages, 2020 and 2021: crimson, Amarante
+     newyear   the Global New Year Retreat 2021: crimson and indigo, Baumans
+     witness   One World Bearing Witness and its archives            always dark
+     photo     words laid on a photograph                           always dark
+     paper     words on a light wash, inside a dark page             a day mood
+
+   Siblings in the evolve-world ecosystem (evolve world, the Interbeing
+   Monastery, emerge bewusstseinskultur) can share this root's type and
+   rhythm and swap the seeds.
+   ========================================================================== */
+@layer trellis.product {
+  :root[data-product="owid"] {
+    /* ---- Type ------------------------------------------------------------ */
+    --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif;
+    --font-heading: "Ubuntu", "Lato", ui-sans-serif, sans-serif;
+    --fw-heading: 400;
+    --fw-strong: 700;
+    --heading-tracking: .01em;
+    --label-tracking: .12em;
+    --button-case: uppercase;
+    --button-tracking: .06em;
+
+    /* ---- The ratio: a broad, light H1 as the old hero had ----------------- */
+    --h1-max: 4;
+    --body-max: 1.125;
+    --lh-body: 1.6;
+
+    /* ---- Palette --------------------------------------------------------- */
+    --seed-accent: oklch(.369 .115 311);       /* the violet rule under the logo */
+    --seed-own-gold: oklch(.716 .115 62);      /* the gold of the social icons and footer links */
+    --seed-own-sky: oklch(.605 .104 222);      /* the teal-blue of the home buttons */
+    --day-depth: .012;                         /* warm paper, as the home page's ground */
+
+    /* ---- Shape ----------------------------------------------------------- */
+    --shape-card: var(--r-h);
+    --shape-control: var(--r-q);
+    --prose-measure: calc(var(--u) * 60);
+  }
+
+  /* Star-field bands: a deep violet night. */
+  [data-product="night"][data-theme="dark"] {
+    --seed-accent: oklch(.716 .115 62);
+    --seed-neutral: oklch(.34 .06 290);
+    --night-lift: .02;
+  }
+
+  /* Words on a photograph: the photograph's own scrim does the work; the
+     scope keeps the ink white and the accent bright. */
+  [data-product="photo"][data-theme="dark"] {
+    --seed-accent: oklch(.605 .104 222);
+    --seed-neutral: oklch(.3 .01 270);
+  }
+
+  /* A light wash inside a dark page: day paper, OWiD's violet. */
+  [data-product="paper"] {
+    --seed-accent: oklch(.369 .115 311);
+    --seed-neutral: oklch(.5 .02 280);
+  }
+
+  /* Assisi 2020 and 2021: the crimson of the ornament, a cream paper. */
+  [data-product="assisi"] {
+    --font-heading: "Amarante", Georgia, serif;
+    --heading-tracking: .02em;
+    --seed-accent: oklch(.491 .177 25);
+    --seed-ground: oklch(.62 .03 80);
+    --seed-own-cream: oklch(.943 .056 93);
+    --day-depth: .02;
+  }
+
+  /* The Global New Year Retreat 2021: Bauhaus crimson and indigo. */
+  [data-product="newyear"] {
+    --font-heading: "Baumans", "Ubuntu", ui-sans-serif, sans-serif;
+    --heading-tracking: .02em;
+    --seed-accent: oklch(.491 .177 25);
+    --seed-own-indigo: oklch(.342 .14 273);
+    --day-depth: .01;
+  }
+
+  /* One World Bearing Witness, 2017 to 2021: night, gold, Ubuntu Condensed. */
+  [data-product="witness"][data-theme="dark"] {
+    --font-heading: "Ubuntu Condensed", "Ubuntu", ui-sans-serif, sans-serif;
+    --heading-tracking: .02em;
+    --seed-accent: oklch(.809 .159 96);
+    --seed-accent-night: oklch(.809 .159 96);
+    --seed-neutral: oklch(.32 .02 250);
+    --seed-own-ember: oklch(.716 .115 62);
+    --night-lift: -.01;
+  }
+}

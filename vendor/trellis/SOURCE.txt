@@ -1,0 +1,5 @@
+Trellis 0.11.0
+Repository: https://github.com/Iris-Cocreative/trellis
+Commit: 9eb10c6d7ff51809cdc5a17bda850227850d9a15
+Copied: 2026-12-01
+Files: core.css, settle.js

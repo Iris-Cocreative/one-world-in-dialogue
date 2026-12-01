@@ -1,0 +1,109 @@
+/* ==========================================================================
+   One World in Dialogue · the site's own parts. Trellis tokens only: no raw
+   lengths, no raw colors. Everything else is a Trellis primitive.
+   ========================================================================== */
+
+/* ---- The page ---------------------------------------------------------- */
+/* Main has no padding of its own: each section pads itself, and bands reach
+   the screen's edges. The scope a page takes (an event's look) paints it. */
+.site-main { --shell-pad: 0px; background: var(--bg); color: var(--text); }
+.site-frame { display: flex; flex-direction: column; }
+
+/* The bar: the logo, the links, Donate. A rule in the logo's violet under it,
+   as the old header had. */
+.site > .shell-grid { --shell-bar-h: var(--sp-6); }
+.site-nav { box-shadow: 0 calc(var(--line) * 3) 0 var(--accent); }
+.site-brand img { display: block; block-size: var(--size-control-xl); inline-size: auto; }
+.events-menu { --options-w: calc(var(--u) * 24); --options-max-h: calc(var(--u) * 48); }
+
+/* Footer: a night band of stars. */
+.site-foot {
+  --shell-pad: var(--sp-6) 0px;
+  background: var(--bg) url("assets/img/2016-08-stars.jpg") center / cover;
+}
+.site-foot-body { --stack-gap: var(--sp-3); }
+.site-foot-links { --cluster-gap: var(--sp-1) var(--sp-2); }
+.site-foot-links a { color: var(--accent); text-decoration: none; }
+@media (hover: hover) { .site-foot-links a:hover { text-decoration: underline; } }
+.site-foot-mark { --stack-gap: var(--sp-1); align-items: center; }
+.site-foot-mark img { block-size: var(--sp-4); inline-size: auto; }
+
+/* ---- Sections ---------------------------------------------------------- */
+/* A plain section: whole cells above and below, its blocks two cells apart. */
+.block { --stack-gap: var(--sp-2); padding-block: var(--sp-4); }
+
+/* A band laid on a photograph: the photograph reaches the screen's edges, a
+   wash in the band's own ground keeps the words legible, the words stay in
+   the field. A dark wash on a light page is the "photo" scope; a light wash
+   on a dark page, "paper". */
+.band {
+  --band-wash: color-mix(in oklab, var(--bg) 62%, transparent);
+  --stack-gap: var(--sp-2);
+  position: relative; isolation: isolate;
+  padding-block: var(--sp-6);
+  color: var(--text);
+}
+.band[data-wash="light"] { --band-wash: color-mix(in oklab, var(--bg) 72%, transparent); }
+.band-media {
+  position: absolute; z-index: -1;
+  inset-block: 0;
+  inset-inline: calc((100% - var(--fit-width, 100vw)) / 2);
+  overflow: hidden;
+  background: var(--bg-sunken);
+}
+.band-media > img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.band-media::after { content: ""; position: absolute; inset: 0; background: var(--band-wash); }
+.band-body { --stack-gap: var(--sp-2); }
+
+/* An ornament between bands: the event's pattern, repeated along a strip. */
+.ornament {
+  block-size: var(--sp-3);
+  margin-inline: calc((100% - var(--fit-width, 100vw)) / 2);
+  background: var(--ornament) repeat-x center / auto 100%;
+}
+
+/* A banner: a picture across the screen with nothing on it. */
+.banner { margin-inline: calc((100% - var(--fit-width, 100vw)) / 2); }
+.banner img { display: block; inline-size: 100%; block-size: auto; }
+
+/* ---- Content ----------------------------------------------------------- */
+/* Centered things, as the old pages set most of their words. */
+.center { text-align: center; }
+.cluster.center { justify-content: center; }
+.caps { text-transform: uppercase; letter-spacing: var(--label-tracking); }
+
+/* A box of words on its own is a measure wide, centered. */
+:is(.block, .band-body) > .card { inline-size: 100%; max-inline-size: calc(var(--prose-measure) + var(--sp-4)); margin-inline: auto; }
+
+/* A column of running text on its own is centered in the field. */
+:is(.block, .band-body) > .prose { margin-inline: auto; inline-size: 100%; }
+
+/* A picture: as wide as the old page drew it, at most. */
+.pic { max-inline-size: calc(var(--u) * var(--pic-w, 100)); }
+.pic.center { margin-inline: auto; }
+.pic img { display: block; inline-size: 100%; block-size: auto; border-radius: var(--shape-card); }
+
+/* A round portrait, centered in its column. */
+.portrait, .portrait-link { align-self: center; }
+
+/* A video or a calendar: full width at its ratio, its corners the cards'. */
+.embed { inline-size: 100%; max-inline-size: calc(var(--u) * 72); aspect-ratio: 16 / 9; margin-inline: auto; }
+.embed-tall { aspect-ratio: 4 / 3; max-inline-size: none; }
+.embed-form { aspect-ratio: auto; block-size: calc(var(--u) * 76); max-inline-size: calc(var(--u) * 36); }
+.embed iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; border-radius: var(--shape-card); background: var(--bg-sunken); }
+
+/* A rule between parts. */
+.rule { inline-size: 100%; block-size: var(--line); border: 0; margin: 0; background: var(--border); }
+
+/* A row of photographs that scrolls sideways. */
+.photo-rail { --rail-item: calc(var(--u) * 30); }
+.rail-pic img { display: block; inline-size: 100%; block-size: calc(var(--u) * 22); object-fit: cover; border-radius: var(--shape-card); }
+
+/* A guide or host: a face and a name. */
+.person { --cluster-gap: var(--sp-1); }
+
+/* ---- Home -------------------------------------------------------------- */
+.hero { --cover-h: round(up, 80svh, var(--u)); --cover-scrim: color-mix(in oklab, var(--black) 88%, transparent); }
+.hero-body { --stack-gap: var(--sp-3); text-align: center; }
+.hero-title { max-inline-size: 18ch; margin-inline: auto; }
+.notice { --card-border: transparent; --surface: color-mix(in oklab, var(--seeded) 14%, var(--bg)); }

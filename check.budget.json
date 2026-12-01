@@ -1,0 +1,268 @@
+{
+  "total": {
+    "raw-lengths": 0,
+    "raw-type": 0,
+    "raw-colors": 0,
+    "raw-radii": 0,
+    "restyled": 5,
+    "restyled-own": 1,
+    "bare-modifiers": 0,
+    "product-layer": 0,
+    "inline-styles": 0
+  },
+  "files": {
+    "site.css": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 5,
+      "restyled-own": 1,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "owid.css": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/about.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/assisi-2021.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/be-together.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/contact-us.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/contact.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/donate.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/global-dialogue-lab-archives.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/global-dialogue-lab.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/global-pilgrimage-2020.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/home.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/new-year-2021.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/one-world-rising-audio-downloads.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/owbw-2018-videos.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/owbw-2019-recordings.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/owbw-2019.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/owbw-2020.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/owbw-2021.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/owbw-audios-2017.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/owid-courses.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/past-events.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    },
+    "pages/ritual-recordings.html": {
+      "raw-lengths": 0,
+      "raw-type": 0,
+      "raw-colors": 0,
+      "raw-radii": 0,
+      "restyled": 0,
+      "restyled-own": 0,
+      "bare-modifiers": 0,
+      "product-layer": 0,
+      "inline-styles": 0
+    }
+  }
+}
