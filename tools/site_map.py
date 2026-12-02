@@ -63,8 +63,28 @@ PAGES = [
      "description": "The Global Dialogue Lab's video archive."},
     {"slug": "contact-us/", "file": "contact-us.html", "title": "Contact Us",
      "description": "Questions, comments, or want to get involved? Get in touch with One World in Dialogue."},
-    {"slug": "contact/", "file": "contact.html", "title": "Contact",
-     "description": "Get in touch with One World in Dialogue."},
+    # Pages linked from the event pages: the retreats' details, OWBW's story, the
+    # people, and a past program.
+    {"slug": "on-site-2021/", "file": "on-site-2021.html", "title": "Assisi 2021: On Site", "scope": "assisi", "fonts": ["Amarante"], "year": 2021,
+     "description": "The on-site pilgrimage retreat in Assisi and at Casa della Pace, August 2021."},
+    {"slug": "online-2021/", "file": "online-2021.html", "title": "Assisi 2021: Online", "scope": "assisi", "fonts": ["Amarante"], "year": 2021,
+     "description": "The online pilgrimage retreat to Assisi, August 2021."},
+    {"slug": "on-site-retreat/", "file": "on-site-retreat.html", "title": "Assisi 2020: On Site", "scope": "assisi", "fonts": ["Amarante"], "year": 2020,
+     "description": "The on-site pilgrimage retreat in Assisi, 2020."},
+    {"slug": "online-retreat/", "file": "online-retreat.html", "title": "Assisi 2020: Online", "scope": "assisi", "fonts": ["Amarante"], "year": 2020,
+     "description": "The online pilgrimage retreat to Assisi, 2020."},
+    {"slug": "owbw-about/", "file": "owbw-about.html", "title": "About One World Bearing Witness", "scope": "witness", "dark": True, "fonts": ["Ubuntu Condensed"],
+     "description": "What One World Bearing Witness is: a 24-hour global ritual of meditation and sacred activism."},
+    {"slug": "home-new/power-of-we/", "file": "power-of-we.html", "title": "The Power of We",
+     "description": "A six-month program in We-Space practice led by Elizabeth Debold and Thomas Steininger, January to June 2019."},
+    {"slug": "blog/debold/", "file": "bio-debold.html", "title": "Elizabeth Debold",
+     "description": "Elizabeth Debold, Ed.D., founder of One World in Dialogue."},
+    {"slug": "blog/dr-thomas-steininger/", "file": "bio-steininger.html", "title": "Thomas Steininger",
+     "description": "Thomas Steininger, Ph.D., co-founder of One World in Dialogue."},
+    {"slug": "blog/rami-efal/", "file": "bio-efal.html", "title": "Rami Mukyu Efal",
+     "description": "Rami Mukyu Efal, Zen teacher and host of One World Bearing Witness."},
+    {"slug": "blog/david-nicol/", "file": "bio-nicol.html", "title": "David Nicol",
+     "description": "David Nicol, author of Subtle Activism and guest of the Global Dialogue Lab."},
     {"slug": "donate/", "file": "donate.html", "title": "Donate",
      "description": "Support One World in Dialogue and its programs through emerge bewusstseinskultur e.V."},
 ]
@@ -77,7 +97,8 @@ EVENTS = ["new-year-2021/", "owbw-2021/", "assisi-2021/", "global-pilgrimage-202
 FOOTER = ["about/", "global-dialogue-lab/", "global-dialogue-lab/global-dialogue-lab-archives/", "owid-courses/", "contact-us/"]
 
 # Old addresses that now live elsewhere on this site.
-ALIASES = {"owbw/": "owbw-2019/", "course-archives-2/": "owid-courses/", "contact-us-2/": "contact-us/"}
+ALIASES = {"owbw/": "owbw-2019/", "course-archives-2/": "owid-courses/", "contact-us-2/": "contact-us/",
+           "contact/": "contact-us/", "home-new/": ""}
 
 BY_SLUG = {p["slug"]: p for p in PAGES}
 

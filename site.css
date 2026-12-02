@@ -9,24 +9,98 @@
 .site-main { --shell-pad: 0px; background: var(--bg); color: var(--text); }
 .site-frame { display: flex; flex-direction: column; }
 
-/* The bar: the logo, the links, Donate. A rule in the logo's violet under it,
-   as the old header had. */
-.site > .shell-grid { --shell-bar-h: var(--sp-6); }
-.site-nav { box-shadow: 0 calc(var(--line) * 3) 0 var(--accent); }
-.site-brand img { display: block; block-size: var(--size-control-xl); inline-size: auto; }
+/* ---- Header ------------------------------------------------------------ */
+/* As the old site: the logo large at the start; at the end two tiers, a
+   utility row (Contact, Donate, social) over the menu in light capitals; a
+   gradient bar under it all, orchid to sky. Under 48rem the menu folds into
+   Trellis's tray and the utility row keeps only Donate. */
+.site > .shell-grid { --shell-bar-h: calc(var(--u) * 9); }
+.site-brand img { display: block; block-size: calc(var(--u) * 7); inline-size: auto; }
+.site-tiers {
+  display: flex; flex-direction: column; align-items: flex-end; gap: var(--sp-1);
+  margin-inline-start: auto;
+}
+.site-utility { --cluster-gap: var(--sp-1); }
+.site-social { --cluster-gap: 0px; }
+.site-utility-link {
+  color: var(--text-tertiary); text-decoration: none;
+  font-size: var(--fs-control-sm); letter-spacing: var(--label-tracking); text-transform: uppercase;
+}
+@media (hover: hover) { .site-utility-link:hover { color: var(--text); } }
+
+/* A menu item: light capitals, wide tracking; hovered or current, a line in
+   the bar's gradient draws in under it. */
+.site-links { --cluster-gap: var(--sp-2); gap: var(--sp-2); }
+.site-link {
+  position: relative;
+  display: inline-flex; align-items: center; gap: var(--sp-q);
+  min-block-size: var(--size-control-md);
+  padding: 0; border: 0; background: none;
+  color: var(--text-secondary); text-decoration: none; cursor: pointer;
+  font: inherit; font-size: var(--fs-control-lg); font-weight: var(--fw-body);
+  letter-spacing: var(--label-tracking); text-transform: uppercase;
+  transition: color var(--dur-out) var(--ease-out);
+}
+.site-link::after {
+  content: ""; position: absolute; inset-inline: 0; inset-block-end: 0;
+  block-size: calc(var(--line) * 2);
+  background: linear-gradient(to right in oklch, var(--seed-own-sky), var(--seed-own-orchid));
+  scale: 0 1; transform-origin: left;
+  transition: scale var(--dur-out) var(--ease-out);
+}
+.site-link[aria-current]::after { scale: 1 1; }
+@media (hover: hover) {
+  .site-link:hover { color: var(--text); }
+  .site-link:hover::after { scale: 1 1; }
+}
+.site-link:focus-visible { outline: calc(var(--line) * 2) solid var(--focus); outline-offset: var(--sp-q); }
+.site-caret { --icon-size: var(--size-icon); }
 .events-menu { --options-w: calc(var(--u) * 24); --options-max-h: calc(var(--u) * 48); }
 
-/* Footer: a night band of stars. */
-.site-foot {
-  --shell-pad: var(--sp-6) 0px;
-  background: var(--bg) url("assets/img/2016-08-stars.jpg") center / cover;
+.site-bar {
+  position: absolute; inset-inline: 0; inset-block-start: 100%;
+  block-size: var(--sp-h);
+  background: linear-gradient(to right in oklch, var(--seed-own-orchid), var(--seed-own-sky) 70%, var(--seed-accent));
+  pointer-events: none;
 }
-.site-foot-body { --stack-gap: var(--sp-3); }
-.site-foot-links { --cluster-gap: var(--sp-1) var(--sp-2); }
-.site-foot-links a { color: var(--accent); text-decoration: none; }
-@media (hover: hover) { .site-foot-links a:hover { text-decoration: underline; } }
-.site-foot-mark { --stack-gap: var(--sp-1); align-items: center; }
-.site-foot-mark img { block-size: var(--sp-4); inline-size: auto; }
+
+@container shell (width < 48rem) {
+  .site > .shell-grid { --shell-bar-h: var(--sp-6); }
+  .site-brand img { block-size: var(--sp-4); }
+  .site-tiers { flex-direction: row; align-items: center; }
+  .site-utility-link, .site-social { display: none; }
+  .site-links { gap: 0; }
+  .site-link { min-block-size: var(--size-control-lg); padding-inline: var(--sp-h); }
+  .site-link::after { inset-inline: var(--sp-h); }
+}
+
+/* ---- Footer ------------------------------------------------------------ */
+/* A deep night of stars: the logo in white, where to go next, the social
+   links; the small print and Donate along the foot. */
+.site-foot {
+  --shell-pad: var(--sp-8) 0px var(--sp-4);
+  background:
+    linear-gradient(color-mix(in oklab, var(--black) 62%, transparent), color-mix(in oklab, var(--black) 78%, transparent)),
+    var(--bg) url("assets/img/2016-08-stars.jpg") center / cover;
+}
+.site-foot-body { --stack-gap: var(--sp-6); }
+.site-foot-grid { --stack-gap: var(--sp-2); --grid-min: calc(var(--u) * 22); --grid-gap: var(--sp-4); align-items: start; }
+.site-foot-brand { --stack-gap: var(--sp-2); }
+.site-foot-brand img { display: block; inline-size: calc(var(--u) * 32); max-inline-size: 100%; block-size: auto; }
+.site-foot-list { --stack-gap: var(--sp-1); display: flex; flex-direction: column; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
+.site-foot-list a { color: var(--text-secondary); text-decoration: none; }
+.site-foot-list a[aria-current] { color: var(--accent); }
+@media (hover: hover) { .site-foot-list a:hover { color: var(--accent); } }
+.site-foot-social { --cluster-gap: var(--sp-h); }
+.site-foot-social .icon, .site-social .icon { --icon-size: var(--size-icon-md); }
+.site-foot-legal {
+  justify-content: space-between;
+  padding-block-start: var(--sp-2);
+  box-shadow: inset 0 var(--line) 0 var(--border-subtle);
+}
+
+/* An event page's note that it is from the archive. */
+.archive-note { padding-block: var(--sp-1); background: var(--bg-sunken); margin-inline: calc((100% - var(--fit-width, 100vw)) / 2); padding-inline: var(--gutter); }
 
 /* ---- Sections ---------------------------------------------------------- */
 /* A plain section: whole cells above and below, its blocks two cells apart. */
@@ -76,7 +150,7 @@
 :is(.block, .band-body) > .card { inline-size: 100%; max-inline-size: calc(var(--prose-measure) + var(--sp-4)); margin-inline: auto; }
 
 /* A column of running text on its own is centered in the field. */
-:is(.block, .band-body) > .prose { margin-inline: auto; inline-size: 100%; }
+:is(.block, .band-body, .page-intro) > .prose { margin-inline: auto; inline-size: 100%; }
 
 /* A picture: as wide as the old page drew it, at most. */
 .pic { max-inline-size: calc(var(--u) * var(--pic-w, 100)); }
@@ -107,3 +181,17 @@
 .hero-body { --stack-gap: var(--sp-3); text-align: center; }
 .hero-title { max-inline-size: 18ch; margin-inline: auto; }
 .notice { --card-border: transparent; --surface: color-mix(in oklab, var(--seeded) 14%, var(--bg)); }
+
+/* ---- Cards of things to do next ------------------------------------------ */
+/* A section's opening: an eyebrow, a title, a line or two, centered. */
+.page-intro { --stack-gap: var(--sp-1); }
+.offer-grid { --grid-min: calc(var(--u) * 24); --grid-gap: var(--sp-2); }
+.event-grid { --grid-min: calc(var(--u) * 24); --grid-gap: var(--sp-2); }
+.offer-icon { --icon-size: var(--sp-3); color: var(--accent); }
+.offer-more { --stack-gap: 0px; display: inline-flex; align-items: center; gap: var(--sp-q); margin-block-start: auto; color: var(--accent); }
+.offer-more .icon { --icon-size: var(--size-icon); }
+.contact-mail { overflow-wrap: anywhere; }
+.contact-hero { padding-block: var(--sp-8); }
+
+/* A team: names and places, small, in as many columns as fit. */
+.team-grid { --grid-min: calc(var(--u) * 18); --grid-gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }

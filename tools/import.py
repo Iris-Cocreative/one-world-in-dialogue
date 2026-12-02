@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from site_map import PAGES, slug_for_url  # noqa: E402
 
 # Pages whose fragment is written by hand: the importer leaves them alone.
-HAND_WRITTEN = {"", "global-dialogue-lab/global-dialogue-lab-archives/", "past-events/"}
+HAND_WRITTEN = {"", "home-new/power-of-we/", "global-dialogue-lab/global-dialogue-lab-archives/", "past-events/", "contact-us/", "owid-courses/"}
 # The OWBW 2019 page was rendered from the REST API without its page CSS,
 # so its "hidden" flags are not real.
 IGNORE_HIDDEN = {"owbw-2019/"}
@@ -196,12 +196,93 @@ def embed_html(src, title="Video"):
 
 
 FILES_DIR = ROOT / "assets" / "files"
+USED_POPUPS = set()
+
+
+def bio_button(pid, label="Bio"):
+    label = "Bio" if label.strip().upper() == "BIO" else label
+    return (f'<button class="button cc-sm cc-outline" type="button" commandfor="bio-{pid}" command="show-modal">'
+            f'<span class="button-label">{label}</span></button>')
+
+
+def render_popups(data):
+    """The bios the page's buttons open, as Trellis modals at its foot."""
+    pops = data.get("__popups", {})
+    out = []
+    for pid in sorted(USED_POPUPS):
+        html = pops.get(pid)
+        if not html:
+            continue
+        # the popups wrapped their lines by hand; let the text flow
+        html = re.sub(r"(?<!<br>)\s*<br>\s*(?!<br>)", " ", html)
+        body = paragraphs(clean_inline(html))
+        soup = BeautifulSoup(body, "html.parser")
+        head = soup.find(["h1", "h2", "h3", "h4", "h5", "h6"])
+        title = head.get_text(" ", strip=True) if head else "Bio"
+        if head:
+            head.decompose()
+        img = soup.find("img")
+        pic = ""
+        if img:
+            pic = f'<div class="media cc-round bio-pic" style="--media-w: 10; --media-h: 10"><img src="{img["src"]}" alt="" loading="lazy"></div>'
+            (img.find_parent("p") or img).decompose()
+        title = title.title() if title.isupper() else title
+        out.append(
+            f'<dialog class="modal" id="bio-{pid}" aria-labelledby="bio-{pid}-title"><div class="modal-inner">'
+            f'<header class="modal-header"><h2 class="t-h5" id="bio-{pid}-title">{title}</h2>'
+            f'<button class="button icon-button cc-ghost" type="button" commandfor="bio-{pid}" command="close" aria-label="Close">'
+            f'<svg class="icon cc-phosphor" aria-hidden="true"><use href="#ph-x"/></svg></button></header>'
+            f'<div class="modal-body stack">{pic}<div class="prose">{soup}</div></div></div></dialog>')
+    return "\n".join(out)
+
+
+# Where programs and events live now.
+WE_EVOLVE = "https://www.evolve-world.org/we-evolve"
+EVOLVE_LIVE = "https://www.evolve-world.org/evolve-live"
+# Links that are dead (checked 2026-12-01): a replacement, or None to keep
+# the words and drop the link.
+DEAD = {
+    "https://evolve-world.org/emergent-dialogue-2022-23": WE_EVOLVE,
+    "https://evolve-world.org/owbw/": EVOLVE_LIVE,
+    "https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=N8X3467BPRS74": "{{root}}donate/",
+    "https://www.earthrising.one/gaia-calling/": None,
+    "https://gratefulness.org/explore/resources/?type=articles&filter=brother-david": None,
+    "http://www.bwitietincelle.net/": None,
+    "http://closing": None,
+    "https://abbeyroadfuquay.com/fuquay-varina-abbey-road-tavern-food-menu": None,
+    "http://oneworldindialogue.com/one-world-rising/": None,
+    "http://oneworldindialogue.com/one-world-bearing-wittness/": None,
+    "http://www.theheartofchange.eu/": None,
+    "https://www.casadellapace.org/": None,
+    "https://www.casadellapace.org/cooking/": None,
+    "https://www.casadellapace.org/essen/": None,
+    "https://radio-evolve.de/": "https://www.evolve-world.org/radio-evolve",
+}
+# Sign-ups for events that are over: the link, and the button or line that
+# carries it, go.
+REGISTRATION = re.compile(r"regist|/enroll/|zoom\.us/webinar/register|constantcontact\.com|eventbrite|/signup", re.I)
+REMOVE = "__remove__"
 
 
 def map_href(href):
+    """An old link -> its address here; None to drop the link and keep its
+    words; REMOVE to drop what carries it (a sign-up)."""
     if not href:
         return href
-    href = href.strip()
+    href = href.strip().replace("&amp;", "&")
+    href = re.sub(r"(%20|%E2%80%8E|‎|\s)+$", "", href)
+    if REGISTRATION.search(href):
+        return REMOVE
+    if href in DEAD:
+        return DEAD[href]
+    m = re.search(r"elementor-action.*?settings%3D([A-Za-z0-9%]+)", href)
+    if m:
+        try:
+            import base64
+            sid = json.loads(base64.b64decode(urllib.parse.unquote(m.group(1))))["id"]
+            return f"#bio-{sid}"
+        except Exception:
+            return None
     # files on the old server: bring them here, so they outlive WordPress
     if re.search(r"oneworldindialogue\.com/wp-content/uploads/", href):
         if re.search(r"\.(jpe?g|png|gif|webp)$", href, re.I):
@@ -260,8 +341,26 @@ def clean_inline(html):
             attrs["width"], attrs["height"] = str(w), str(h)
         img.attrs = attrs
     for a in soup.find_all("a"):
+        if a.parent is None:
+            continue
         href = a.get("href")
-        a.attrs = {"href": map_href(href)} if href else {}
+        new = map_href(href) if href else None
+        if href and new == REMOVE:
+            block = a.find_parent(["p", "li", "h1", "h2", "h3", "h4", "h5", "h6"])
+            (block or a).decompose()
+            continue
+        if href and new is None:
+            a.unwrap()
+            continue
+        if new and new.startswith("#bio-"):
+            if a.find("img"):
+                a.unwrap()
+                continue
+            USED_POPUPS.add(new[5:])
+            label = a.get_text(" ", strip=True) or "Bio"
+            a.replace_with(BeautifulSoup(bio_button(new[5:], label), "html.parser"))
+            continue
+        a.attrs = {"href": new} if href else {}
         if href and a.get_text(strip=True) == "" and not a.find("img"):
             a.decompose()
             continue
@@ -282,6 +381,8 @@ def clean_inline(html):
                 if t.name == "img" and k in ("width", "height"):
                     continue
                 if t.name in ("div", "iframe") and k == "class" and "embed" in " ".join(t.get("class", [])):
+                    continue
+                if t.name in ("button", "svg", "use") or t.find_parent("button"):
                     continue
                 del t.attrs[k]
     out = str(soup)
@@ -473,6 +574,16 @@ def render_button(w):
     label = re.sub(r"\s+", " ", w.get("text") or text_of(w["html"])).strip()
     if not label:
         return ""
+    if re.search(r"regist|sign ?up|enroll", label, re.I):
+        return ""
+    if href:
+        new = map_href(href)
+        if new == REMOVE or new is None:
+            return ""
+        if new.startswith("#bio-"):
+            USED_POPUPS.add(new[5:])
+            return f'<div class="cluster center">{bio_button(new[5:], label)}</div>'
+
     center = " center" if is_center(w) or True else ""
     href_attr = f' href="{map_href(href)}"' if href else ""
     ext = ' rel="noopener"' if href and "oneworldindialogue.com" not in href else ""
@@ -728,19 +839,90 @@ def render_top(n, pg):
     return f'<section class="block stack">{body}</section>'
 
 
-def render_page(slug, data):
+# Wording that only made sense while the old site was live: notices about the
+# move, sign-ups, "save the date". (slug or "*", pattern, replacement); an
+# element left empty disappears.
+TEXT_EDITS = [
+    # Casa della Pace's site is down: no button to it, no "read more here".
+    ("*", r'<a class="button[^"]*"[^>]*><span class="button-label">MORE INFO ON THE CASA</span></a>', ""),
+    ("*", r", which you can read more about <strong>here</strong>\. *", ". "),
+    ("*", r"<h\d[^>]*>[^<]*(?:Save the Date for Next Year|save the date!)[\s\S]*?</h\d>", ""),
+    ("*", r"<h\d[^>]*>(?:(?!</h\d>)[\s\S])*?(?:Join us in 2019!|join us December 5-6, 2020)(?:(?!</h\d>)[\s\S])*?</h\d>", ""),
+    ("global-dialogue-lab/", r"<h1[^>]*>We're under construction[^<]*</h1>",
+     '<h1 class="t-h2 center">The Global Dialogue Lab</h1><div class="prose center"><p>Recordings of the Lab\'s dialogues with change-makers from around the world.</p></div>'),
+    ("global-dialogue-lab/", r"<p>Sign up above to get regular updates on all our Global Dialogue Labs\.</p>", ""),
+    ("global-dialogue-lab/", r"Short Takes -- Register to Access the Full Dialogue", "Short Takes"),
+    ("owbw-2021/", r" It is a work in progress–we are adding more spiritual guides and changing times to meet their needs\.", ""),
+    ("owbw-2020/", r"<strong>You are welcome to register! </strong>Registration is free\. ", ""),
+    ("owbw-2019/", r"REGISTRANTS WILL RECEIVE RECORDINGS OF ALL GUIDED SESSIONS\.<br/><br/> ", ""),
+    ("owbw-about/", r"<p><a>Register Here!</a></p>", ""),
+    ("owbw-audios-2017/", r" You do not need to sign up again\. You will receive information about this if you stay subscribed to our email list\.", ""),
+    ("be-together/", r" To register for free, <a [^>]*>click here\.</a> A recording is automatically sent out to everyone who is registered\.", ""),
+    ("be-together/", r"<p>SIGN UP FOR OUR MAILING LIST FOR MORE EVENTS LIKE…</p>", ""),
+    ("home-new/power-of-we/", r"<h\d[^>]*>Double image for mobile version[^<]*</h\d>", ""),
+]
+
+
+# Videos whose owners no longer allow embedding (oEmbed 401, checked
+# 2026-12-01): a link to YouTube instead of an empty frame.
+NO_EMBED = {"CQjnsfuEi84", "HVPmvutr-Vg", "QgUwMaZaUP4", "_Y_waHLQwmU", "eNFW82Ek4Rg", "t2gf_5YCa2c", "ue_fVn7oVto", "zZdGfRqG4ls"}
+# The events' Teamup calendars open on today's month, so for a past event they
+# are empty: the calendar goes, and the lines that introduced it.
+SCHEDULE_LINE = re.compile(r"^(Working Schedule|Final Schedule|24-hour schedule|Global Schedule: 24-Hours|Here you find the schedule of all offerings|The times shown should be|This is in your timezone|IMPORTANT: There have been last minute schedule changes|The schedule has been updated)", re.I)
+
+
+def drop_dead_embeds(html):
+    html = re.sub(r'<div class="embed[^"]*"><iframe[^>]*teamup\.com[^>]*></iframe></div>', "", html)
+    for vid in NO_EMBED:
+        html = re.sub(rf'<div class="embed"><iframe[^>]*embed/{re.escape(vid)}[^>]*></iframe></div>',
+                      f'<div class="cluster center"><a class="button cc-outline" href="https://www.youtube.com/watch?v={vid}" rel="noopener"><span class="button-label">Watch on YouTube</span></a></div>', html)
+    soup = BeautifulSoup(html, "html.parser")
+    for el in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6", "p"]):
+        if SCHEDULE_LINE.search(el.get_text(" ", strip=True)):
+            el.decompose()
+    return str(soup)
+
+
+def apply_text_edits(slug, html):
+    html = drop_dead_embeds(html)
+    for where, pat, rep in TEXT_EDITS:
+        if where in ("*", slug):
+            html = re.sub(pat, rep, html)
+    for _ in range(3):
+        html = re.sub(r'<(p|h\d|div|section)(?: class="[^"]*")?>\s*</\1>', "", html)
+        # two ornaments with nothing between them (a sign-up went): keep one
+        html = re.sub(r'(<div class="ornament"[^>]*></div>)(\s*<div class="ornament"[^>]*></div>)+', r"\1", html)
+        html = re.sub(r'<div class="prose[^"]*">\s*</div>', "", html)
+        html = re.sub(r'<section class="block stack">\s*</section>', "", html)
+    return html
+
+
+def render_page(slug, data, popups=None):
     pg = Page(slug, data)
+    USED_POPUPS.clear()
     tops = data.get("tree", [])
     html = []
+    loose = []  # widgets with no section of their own share one
+
+    def flush():
+        if loose:
+            html.append('<section class="block stack">' + "".join(loose) + "</section>")
+            loose.clear()
+
     for n in tops:
         if n["k"] in ("sec", "col"):
+            flush()
             h = render_top(n, pg)
+            if h:
+                html.append(h)
         else:
             w = render_widget(n, pg)
-            h = f'<section class="block stack">{w}</section>' if w else ""
-        if h:
-            html.append(h)
-    return "\n".join(html), pg
+            if w:
+                loose.append(w)
+    flush()
+    if USED_POPUPS:
+        html.append(render_popups({"__popups": popups or {}}))
+    return apply_text_edits(slug, "\n".join(html)), pg
 
 
 def pretty(html):
@@ -764,7 +946,7 @@ def main():
         if key not in data:
             print("missing in scrape:", key)
             continue
-        body, pg = render_page(slug, data[key])
+        body, pg = render_page(slug, data[key], data.get("__popups"))
         name = page["file"]
         front = json.dumps({k: v for k, v in page.items() if k in ("title", "description")}, ensure_ascii=False)
         (PAGES_DIR / name).write_text(f"<!-- {front} -->\n" + pretty(body) + "\n", encoding="utf-8")

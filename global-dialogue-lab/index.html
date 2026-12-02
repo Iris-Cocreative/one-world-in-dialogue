@@ -21,24 +21,42 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <svg hidden aria-hidden="true">
-  <symbol id="ph-list" viewBox="0 0 256 256"><line x1="40" y1="128" x2="216" y2="128" fill="none" stroke="currentColor"/><line x1="40" y1="64" x2="216" y2="64" fill="none" stroke="currentColor"/><line x1="40" y1="192" x2="216" y2="192" fill="none" stroke="currentColor"/></symbol>
+  <symbol id="ph-list" viewBox="0 0 256 256"><g fill="none" stroke="currentColor"><line x1="40" y1="128" x2="216" y2="128"/><line x1="40" y1="64" x2="216" y2="64"/><line x1="40" y1="192" x2="216" y2="192"/></g></symbol>
   <symbol id="ph-caret-down" viewBox="0 0 256 256"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor"/></symbol>
+  <symbol id="ph-arrow-right" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></g></symbol>
+  <symbol id="ph-calendar-dots" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></g></symbol>
+  <symbol id="ph-envelope-simple" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></g></symbol>
+  <symbol id="ph-facebook-logo" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"/></g></symbol>
+  <symbol id="ph-globe-hemisphere-west" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm88,104a87.62,87.62,0,0,1-6.4,32.94l-44.7-27.49a15.92,15.92,0,0,0-6.24-2.23l-22.82-3.08a16.11,16.11,0,0,0-16,7.86h-8.72l-3.8-7.86a15.91,15.91,0,0,0-11-8.67l-8-1.73L96.14,104h16.71a16.06,16.06,0,0,0,7.73-2l12.25-6.76a16.62,16.62,0,0,0,3-2.14l26.91-24.34A15.93,15.93,0,0,0,166,49.1l-.36-.65A88.11,88.11,0,0,1,216,128ZM143.31,41.34,152,56.9,125.09,81.24,112.85,88H96.14a16,16,0,0,0-13.88,8l-8.73,15.23L63.38,84.19,74.32,58.32a87.87,87.87,0,0,1,69-17ZM40,128a87.53,87.53,0,0,1,8.54-37.8l11.34,30.27a16,16,0,0,0,11.62,10l21.43,4.61L96.74,143a16.09,16.09,0,0,0,14.4,9h1.48l-7.23,16.23a16,16,0,0,0,2.86,17.37l.14.14L128,205.94l-1.94,10A88.11,88.11,0,0,1,40,128Zm102.58,86.78,1.13-5.81a16.09,16.09,0,0,0-4-13.9,1.85,1.85,0,0,1-.14-.14L120,174.74,133.7,144l22.82,3.08,45.72,28.12A88.18,88.18,0,0,1,142.58,214.78Z"/></g></symbol>
+  <symbol id="ph-heart" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></g></symbol>
+  <symbol id="ph-linkedin-logo" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></g></symbol>
+  <symbol id="ph-radio" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M104,168a8,8,0,0,1-8,8H64a8,8,0,0,1,0-16H96A8,8,0,0,1,104,168Zm-8-40H64a8,8,0,0,0,0,16H96a8,8,0,0,0,0-16Zm0-32H64a8,8,0,0,0,0,16H96a8,8,0,0,0,0-16ZM232,80V192a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72a8,8,0,0,1,5.7-7.66l160-48a8,8,0,0,1,4.6,15.33L86.51,64H216A16,16,0,0,1,232,80ZM216,192V80H40V192H216Zm-16-56a40,40,0,1,1-40-40A40,40,0,0,1,200,136Zm-16,0a24,24,0,1,0-24,24A24,24,0,0,0,184,136Z"/></g></symbol>
+  <symbol id="ph-x-logo" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z"/></g></symbol>
+  <symbol id="ph-x" viewBox="0 0 256 256"><g fill="currentColor" stroke="none"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></g></symbol>
 </svg>
 <div class="shell cc-top site">
   <div class="shell-grid">
     <header class="shell-nav site-nav">
       <a class="shell-brand site-brand" href="../"><img src="../assets/brand/owid-logo.png" alt="One World in Dialogue" width="760" height="180"></a>
+      <div class="site-tiers">
+        <div class="cluster site-utility">
+          <a class="site-utility-link" href="../contact-us/">Contact</a>
+          <a class="button cc-sm cc-outline" href="../donate/"><span class="button-label">Donate</span></a>
+          <span class="cluster site-social"><a class="button icon-button cc-ghost cc-sm" href="https://www.facebook.com/oneworldindialogue" rel="noopener" aria-label="Facebook"><svg class="icon cc-phosphor" aria-hidden="true"><use href="#ph-facebook-logo"/></svg></a><a class="button icon-button cc-ghost cc-sm" href="https://twitter.com/1worlddialogue" rel="noopener" aria-label="X (Twitter)"><svg class="icon cc-phosphor" aria-hidden="true"><use href="#ph-x-logo"/></svg></a><a class="button icon-button cc-ghost cc-sm" href="https://www.linkedin.com/company/one-world-in-dialogue" rel="noopener" aria-label="LinkedIn"><svg class="icon cc-phosphor" aria-hidden="true"><use href="#ph-linkedin-logo"/></svg></a></span>
+        </div>
+        <nav class="shell-links site-links" id="site-links" popover aria-label="Main">
+          <a class="site-link" href="../about/"><span>About</span></a><a class="site-link" href="../owid-courses/"><span>Courses</span></a><button class="site-link" type="button" popovertarget="events-menu"><span>Past Global Events</span><svg class="icon cc-phosphor site-caret" aria-hidden="true"><use href="#ph-caret-down"/></svg></button><div class="float options-card cc-anchor events-menu" id="events-menu" popover><p class="t-label options-card-heading">Past Global Events</p><a class="options-card-item" href="../past-events/"><span class="button-label">All past events</span></a><div class="options-card-rule" role="separator"></div><a class="options-card-item" href="../new-year-2021/"><span class="button-label">Global New Year Retreat 2021</span></a><a class="options-card-item" href="../owbw-2021/"><span class="button-label">One World Bearing Witness 2021</span></a><a class="options-card-item" href="../assisi-2021/"><span class="button-label">Assisi 2021</span></a><a class="options-card-item" href="../global-pilgrimage-2020/"><span class="button-label">Assisi 2020</span></a><a class="options-card-item" href="../be-together/"><span class="button-label">Be Together 2020</span></a><a class="options-card-item" href="../owbw-2020/"><span class="button-label">OWBW 2020</span></a><a class="options-card-item" href="../owbw-2019/"><span class="button-label">OWBW 2019</span></a><a class="options-card-item" href="../owbw-2019-recordings/"><span class="button-label">OWBW 2019 Recordings</span></a><a class="options-card-item" href="../owbw-2018-videos/"><span class="button-label">OWBW 2018</span></a><a class="options-card-item" href="../ritual-recordings/"><span class="button-label">OWBW 2017 Videos</span></a><a class="options-card-item" href="../owbw-audios-2017/"><span class="button-label">OWBW 2017 Audios</span></a><a class="options-card-item" href="../one-world-rising-audio-downloads/"><span class="button-label">OWR 2015 Audios</span></a></div><a class="site-link" href="../contact-us/"><span>Contact Us</span></a>
+        </nav>
+      </div>
       <button class="button shell-menu icon-button cc-ghost" type="button" popovertarget="site-links" aria-label="Menu"><svg class="icon cc-phosphor" aria-hidden="true"><use href="#ph-list"/></svg></button>
-      <nav class="shell-links" id="site-links" popover aria-label="Main">
-        <a class="shell-link" href="../about/"><span>About</span></a><a class="shell-link" href="../owid-courses/"><span>Courses</span></a><button class="shell-link" type="button" popovertarget="events-menu"><span>Past Global Events</span><svg class="icon cc-phosphor cc-end" aria-hidden="true"><use href="#ph-caret-down"/></svg></button><div class="float options-card cc-anchor events-menu" id="events-menu" popover><p class="t-label options-card-heading">Past Global Events</p><a class="options-card-item" href="../past-events/"><span class="button-label">All past events</span></a><div class="options-card-rule" role="separator"></div><a class="options-card-item" href="../new-year-2021/"><span class="button-label">Global New Year Retreat 2021</span></a><a class="options-card-item" href="../owbw-2021/"><span class="button-label">One World Bearing Witness 2021</span></a><a class="options-card-item" href="../assisi-2021/"><span class="button-label">Assisi 2021</span></a><a class="options-card-item" href="../global-pilgrimage-2020/"><span class="button-label">Assisi 2020</span></a><a class="options-card-item" href="../be-together/"><span class="button-label">Be Together 2020</span></a><a class="options-card-item" href="../owbw-2020/"><span class="button-label">OWBW 2020</span></a><a class="options-card-item" href="../owbw-2019/"><span class="button-label">OWBW 2019</span></a><a class="options-card-item" href="../owbw-2019-recordings/"><span class="button-label">OWBW 2019 Recordings</span></a><a class="options-card-item" href="../owbw-2018-videos/"><span class="button-label">OWBW 2018</span></a><a class="options-card-item" href="../ritual-recordings/"><span class="button-label">OWBW 2017 Videos</span></a><a class="options-card-item" href="../owbw-audios-2017/"><span class="button-label">OWBW 2017 Audios</span></a><a class="options-card-item" href="../one-world-rising-audio-downloads/"><span class="button-label">OWR 2015 Audios</span></a></div><a class="shell-link" href="../contact-us/"><span>Contact Us</span></a>
-      </nav>
-      <div class="shell-nav-end"><a class="button cc-sm cc-primary" href="../donate/"><span class="button-label">Donate</span></a></div>
+      <span class="site-bar" aria-hidden="true"></span>
     </header>
     <main class="shell-main site-main" id="main">
       <div class="frame site-frame">
-<section class="block stack"><h1 class="t-h2 center">We're under construction at the moment--the videos are still available, below. We'll be back soon!</h1></section>
+<section class="block stack"><h1 class="t-h2 center">The Global Dialogue Lab</h1>
+<div class="prose center"><p>Recordings of the Lab's dialogues with change-makers from around the world.</p></div></section>
 <section class="block stack"><div class="prose"><h6>The Global Dialogue Lab - <em>Changing the way we make change</em></h6>
-<p><img alt="" height="1050" loading="lazy" src="../assets/img/2017-10-OWBW-David-Nicol-e1559759461667.jpg" width="1050"/><a href="https://visitor.r20.constantcontact.com/d.jsp?llr=svi7cqdab&amp;p=oi&amp;m=1103272747698&amp;sit=9twszm4eb&amp;f=11418bc8-415c-47fe-b58a-2ce7a1c9ea7d" rel="noopener">Register Here</a></p>
+<p><img alt="" height="1050" loading="lazy" src="../assets/img/2017-10-OWBW-David-Nicol-e1559759461667.jpg" width="1050"/></p>
 <hr/><h2>The 2019 Global Dialogue Lab </h2>
 <h3><em>Our Special Guest:</em><br/> David Nicol</h3>
 <hr/><h2>Friday, June 7, 2019 @ 3:00 pm UTC</h2>
@@ -46,22 +64,19 @@
 <hr/><p><strong>David Nicol</strong> is the author of a very unique book, <em>Subtle Activism</em>. David shows how collective efforts at creating peace and change can begin through shared prayer, intention, and spiritual practice. </p>
 <p>In joining the Global Dialogue Lab, David will lead us in subtle activism designed to address one of the critical issues dividing humanity and the Earth today. We will learn from David how subtle activism has worked as a deep practice of change. </p>
 <p>Join us on <strong>Friday, June 7, 2019 at 3:00pm UTC, 17:00 CET, 11am EDT-US, and 8:30pm in India.</strong> to meet David and to explore the power of shared human intention and love. </p>
-<p><strong><a href="https://visitor.r20.constantcontact.com/d.jsp?llr=svi7cqdab&amp;p=oi&amp;m=1103272747698&amp;sit=9twszm4eb&amp;f=11418bc8-415c-47fe-b58a-2ce7a1c9ea7d" rel="noopener">REGISTER</a></strong> to get access information for the Lab. </p>
-<p>Want to know <strong>MORE ABOUT DAVID</strong>? <a href="https://oneworldindialogue.com/blog/david-nicol/">Click here.</a> </p>
+<p>Want to know <strong>MORE ABOUT DAVID</strong>? <a href="../blog/david-nicol/">Click here.</a> </p>
 <p><a href="https://gaiafield.net/" rel="noopener">Visit our guest's website</a></p>
-<h5><a href="https://visitor.r20.constantcontact.com/d.jsp?llr=svi7cqdab&amp;p=oi&amp;m=1103272747698&amp;sit=9twszm4eb&amp;f=11418bc8-415c-47fe-b58a-2ce7a1c9ea7d" rel="noopener">Sign up...</a></h5>
 <p>Click to get access to the live calls and the full video archive.</p>
 <h5><a href="../global-dialogue-lab/global-dialogue-lab-archives/">Access...</a></h5>
 <p>Click here and enter the password to reach the archive of the full recordings.</p>
 <hr/><h4>Upcoming Guests</h4>
-<p>Sign up above to get regular updates on all our Global Dialogue Labs.</p>
 <p> [ess_grid alias="upcoming-guests"] </p>
 <p>[ess_grid alias="labs-upcoming-guests"] [ess_grid alias="lab-upcoming-guest"] [ess_grid alias="labs-upcoming-guest-bios"]</p>
 <h2>Please donate, if you can!</h2>
 <p> We offer this work as a gift toward the future of a world in dialogue.<br/> We seek to network people, like you,<br/> with the change-makers, spiritual leaders, and activists<br/> who see that changing human consciousness<br/> is a foundation for deeper cultural change.<br/> We are very grateful for your support--we cannot do this without it!</p>
 <p><a href="../donate/">DONATE HERE</a></p>
 <h2>Past Dialogues</h2>
-<h5>Short Takes -- Register to Access the Full Dialogue</h5>
+<h5>Short Takes</h5>
 <div class="embed"><iframe allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen="" loading="lazy" src="https://www.youtube-nocookie.com/embed/p0qNDXIM7qk" title="Embedded content"></iframe></div>
 <p>Hosts <strong>Elizabeth Debold, Thomas Steininger</strong>, and <strong>Bayo Akomolafe</strong> share their thoughts about a new kind of activism. (Full length)</p>
 <div class="embed"><iframe allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen="" loading="lazy" src="https://www.youtube-nocookie.com/embed/eJOlN6SXKjE" title="Embedded content"></iframe></div>
@@ -112,11 +127,8 @@
 <h2>Our theme for the year: "What can <strong>WE</strong> do? What's the transformative potential of coming together?" </h2>
 <h4><h6>Want to hear the full dialogue? Access our Dialogue archives and join OUR GLOBAL DIALOGUE LAB community</h6></h4>
 <p>Once you have signed up, you will receive access details for each call via email, as well as the access code to the archives, and all future calls.</p>
-<hr/><p><a href="https://visitor.r20.constantcontact.com/d.jsp?llr=svi7cqdab&amp;p=oi&amp;m=1103272747698&amp;sit=9twszm4eb&amp;f=11418bc8-415c-47fe-b58a-2ce7a1c9ea7d" rel="noopener">Sign Up Here <br/>for Free</a> </p>
-<h3>Meet the Hosts</h3>
-<p>[ess_grid alias="calls-owid-team"]</p>
-<h5><a href="https://visitor.r20.constantcontact.com/d.jsp?llr=svi7cqdab&amp;p=oi&amp;m=1103272747698&amp;sit=9twszm4eb&amp;f=11418bc8-415c-47fe-b58a-2ce7a1c9ea7d" rel="noopener">Sign up...</a></h5>
-<p>Click to get access to the live calls and the full video archive.</p>
+<hr/><h3>Meet the Hosts</h3>
+<p>[ess_grid alias="calls-owid-team"]Click to get access to the live calls and the full video archive.</p>
 <h5><a href="../global-dialogue-lab/global-dialogue-lab-archives/">Access...</a></h5>
 <p>Click here and enter the password to reach the archive of the full recordings.</p>
 <h4>Past Guests</h4>
@@ -135,24 +147,34 @@
 <hr/><hr/><h5>Enjoy the Lab?</h5>
 <h3>Stay tuned for our next course</h3>
 <h4>The Power of We A 6-month online course about the emergent potential of We Space <br/>led by <strong>Elizabeth Debold</strong> and <strong>Thomas Steininger</strong> and special guest faculty Begins <strong>January 26, 2019</strong></h4>
-<p><a href="http://oneworldindialogue.com/home-new/power-of-we/">Learn More</a></p></div></section>
+<p><a href="../home-new/power-of-we/">Learn More</a></p></div></section>
 
       </div>
     </main>
     <footer class="shell-foot site-foot" data-product="night" data-theme="dark">
       <div class="frame stack site-foot-body">
-        <nav class="cluster center site-foot-links" aria-label="Footer"><a class="t-label" href="../about/">About</a><a class="t-label" href="../global-dialogue-lab/" aria-current="page">Global Dialogue Lab</a><a class="t-label" href="../global-dialogue-lab/global-dialogue-lab-archives/">Global Dialogue Lab Archives</a><a class="t-label" href="../owid-courses/">Courses</a><a class="t-label" href="../contact-us/">Contact Us</a></nav>
-        <nav class="cluster center site-foot-links" aria-label="Elsewhere">
-          <a class="t-sm" href="https://www.facebook.com/oneworldindialogue" rel="noopener">Facebook</a>
-          <a class="t-sm" href="https://twitter.com/1worlddialogue" rel="noopener">X (Twitter)</a>
-          <a class="t-sm" href="https://www.linkedin.com/company/one-world-in-dialogue" rel="noopener">LinkedIn</a>
-          <a class="t-sm" href="https://radio-evolve.de/" rel="noopener">Radio evolve</a>
-          <a class="t-sm" href="https://www.evolve-world.org/" rel="noopener">evolve world</a>
-        </nav>
-        <div class="cluster center"><a class="button cc-primary" href="../donate/"><span class="button-label">Donate</span></a></div>
-        <div class="stack center site-foot-mark">
-          <img src="../assets/brand/owid-globe.png" alt="" width="48" height="48">
-          <p class="t-xs u-text-secondary">© 2026 One World in Dialogue, a project of <a href="https://emerge-bewusstseinskultur.de/" rel="noopener"><em>emerge bewusstseinskultur e.V.</em></a></p>
+        <div class="grid cc-fill site-foot-grid">
+          <div class="stack site-foot-brand">
+            <a href="../"><img src="../assets/brand/owid-logo-white.png" alt="One World in Dialogue" width="760" height="180"></a>
+            <p class="t-lg">co-creating a global we-space to birth a new activism</p>
+          </div>
+          <nav class="stack" aria-label="Explore">
+            <p class="t-label u-text-tertiary">Explore</p>
+            <ul class="site-foot-list" role="list"><li><a href="../about/">About</a></li><li><a href="../owid-courses/">Courses</a></li><li><a href="../past-events/">Past Global Events</a></li><li><a href="../global-dialogue-lab/" aria-current="page">Global Dialogue Lab</a></li><li><a href="../contact-us/">Contact Us</a></li><li><a href="../donate/">Donate</a></li></ul>
+          </nav>
+          <div class="stack">
+            <p class="t-label u-text-tertiary">Now on evolve world</p>
+            <ul class="site-foot-list" role="list">
+              <li><a href="https://www.evolve-world.org/we-evolve" rel="noopener">Current offerings: We evolve</a></li>
+              <li><a href="https://www.evolve-world.org/evolve-live" rel="noopener">Upcoming events: evolve live</a></li>
+              <li><a href="https://www.evolve-world.org/radio-evolve" rel="noopener">Radio evolve</a></li>
+            </ul>
+            <div class="cluster site-foot-social"><a class="button icon-button cc-ghost cc-lg" href="https://www.facebook.com/oneworldindialogue" rel="noopener" aria-label="Facebook"><svg class="icon cc-phosphor" aria-hidden="true"><use href="#ph-facebook-logo"/></svg></a><a class="button icon-button cc-ghost cc-lg" href="https://twitter.com/1worlddialogue" rel="noopener" aria-label="X (Twitter)"><svg class="icon cc-phosphor" aria-hidden="true"><use href="#ph-x-logo"/></svg></a><a class="button icon-button cc-ghost cc-lg" href="https://www.linkedin.com/company/one-world-in-dialogue" rel="noopener" aria-label="LinkedIn"><svg class="icon cc-phosphor" aria-hidden="true"><use href="#ph-linkedin-logo"/></svg></a></div>
+          </div>
+        </div>
+        <div class="cluster site-foot-legal">
+          <p class="t-xs u-text-secondary">© 2026 One World in Dialogue, a project of <a href="https://emerge-bewusstseinskultur.de/" rel="noopener"><em>emerge bewusstseinskultur e.V.</em></a>, Frankfurt</p>
+          <a class="button cc-sm cc-primary" href="../donate/"><span class="button-label">Donate</span></a>
         </div>
       </div>
     </footer>

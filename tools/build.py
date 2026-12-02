@@ -16,7 +16,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from site_map import ALIASES, BY_SLUG, EVENTS, FOOTER, NAV, PAGES  # noqa: E402
+from site_map import ALIASES, BY_SLUG, EVENTS, NAV, PAGES  # noqa: E402
 
 YEAR = 2026
 # Where the site is served. GitHub Pages serves it under the repo name; the
@@ -24,10 +24,35 @@ YEAR = 2026
 SITE_BASE = "/one-world-in-dialogue/"
 BASE_FONTS = "family=Lato:ital,wght@0,300;0,400;0,700;1,400;1,700&family=Ubuntu:wght@300;400;500"
 
-SPRITE = """<svg hidden aria-hidden="true">
-  <symbol id="ph-list" viewBox="0 0 256 256"><line x1="40" y1="128" x2="216" y2="128" fill="none" stroke="currentColor"/><line x1="40" y1="64" x2="216" y2="64" fill="none" stroke="currentColor"/><line x1="40" y1="192" x2="216" y2="192" fill="none" stroke="currentColor"/></symbol>
-  <symbol id="ph-caret-down" viewBox="0 0 256 256"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor"/></symbol>
-</svg>"""
+# Where programs and events live now.
+WE_EVOLVE = "https://www.evolve-world.org/we-evolve"
+EVOLVE_LIVE = "https://www.evolve-world.org/evolve-live"
+EVOLVE_WORLD = "https://www.evolve-world.org/"
+
+SOCIAL = [
+    ("Facebook", "https://www.facebook.com/oneworldindialogue", "facebook-logo"),
+    ("X (Twitter)", "https://twitter.com/1worlddialogue", "x-logo"),
+    ("LinkedIn", "https://www.linkedin.com/company/one-world-in-dialogue", "linkedin-logo"),
+]
+
+
+def sprite():
+    """Phosphor icons (MIT), regular weight, from tools/icons/, as symbols."""
+    symbols = [
+        '<symbol id="ph-list" viewBox="0 0 256 256"><g fill="none" stroke="currentColor"><line x1="40" y1="128" x2="216" y2="128"/><line x1="40" y1="64" x2="216" y2="64"/><line x1="40" y1="192" x2="216" y2="192"/></g></symbol>',
+        '<symbol id="ph-caret-down" viewBox="0 0 256 256"><polyline points="208 96 128 176 48 96" fill="none" stroke="currentColor"/></symbol>',
+    ]
+    for f in sorted((ROOT / "tools" / "icons").glob("*.svg")):
+        inner = re.sub(r"^.*?<svg[^>]*>|</svg>\s*$", "", f.read_text(encoding="utf-8"), flags=re.S)
+        symbols.append(f'<symbol id="ph-{f.stem}" viewBox="0 0 256 256"><g fill="currentColor" stroke="none">{inner}</g></symbol>')
+    return '<svg hidden aria-hidden="true">\n  ' + "\n  ".join(symbols) + "\n</svg>"
+
+
+SPRITE = sprite()
+
+
+def icon(name, cls="icon cc-phosphor"):
+    return f'<svg class="{cls}" aria-hidden="true"><use href="#ph-{name}"/></svg>'
 
 
 def root_for(slug):
@@ -44,9 +69,15 @@ def current(slug, here):
     return ' aria-current="page"' if slug == here else ""
 
 
+def social_links(cls):
+    return "".join(
+        f'<a class="button icon-button cc-ghost {cls}" href="{url}" rel="noopener" aria-label="{name}">{icon(ic)}</a>'
+        for name, url, ic in SOCIAL)
+
+
 def header(here, root):
     links = []
-    in_events = here in EVENTS or here == "past-events/"
+    in_events = here in EVENTS or here == "past-events/" or BY_SLUG.get(here, {}).get("year")
     for item in NAV:
         if item == "events":
             menu = [f'<a class="options-card-item" href="{root}past-events/"{current("past-events/", here)}><span class="button-label">All past events</span></a>',
@@ -55,38 +86,66 @@ def header(here, root):
                 p = BY_SLUG[s]
                 menu.append(f'<a class="options-card-item" href="{root}{s}"{current(s, here)}><span class="button-label">{p.get("menu", p["title"])}</span></a>')
             links.append(
-                f'<button class="shell-link" type="button" popovertarget="events-menu"{" aria-current=\"true\"" if in_events else ""}>'
-                '<span>Past Global Events</span><svg class="icon cc-phosphor cc-end" aria-hidden="true"><use href="#ph-caret-down"/></svg></button>'
+                f'<button class="site-link" type="button" popovertarget="events-menu"{" aria-current=\"true\"" if in_events else ""}>'
+                f'<span>Past Global Events</span>{icon("caret-down", "icon cc-phosphor site-caret")}</button>'
                 '<div class="float options-card cc-anchor events-menu" id="events-menu" popover>'
                 '<p class="t-label options-card-heading">Past Global Events</p>' + "".join(menu) + "</div>")
         else:
-            links.append(f'<a class="shell-link" href="{root}{item}"{current(item, here)}><span>{label(item)}</span></a>')
+            links.append(f'<a class="site-link" href="{root}{item}"{current(item, here)}><span>{label(item)}</span></a>')
     return f"""<header class="shell-nav site-nav">
       <a class="shell-brand site-brand" href="{root}"><img src="{root}assets/brand/owid-logo.png" alt="One World in Dialogue" width="760" height="180"></a>
-      <button class="button shell-menu icon-button cc-ghost" type="button" popovertarget="site-links" aria-label="Menu"><svg class="icon cc-phosphor" aria-hidden="true"><use href="#ph-list"/></svg></button>
-      <nav class="shell-links" id="site-links" popover aria-label="Main">
-        {"".join(links)}
-      </nav>
-      <div class="shell-nav-end"><a class="button cc-sm cc-primary" href="{root}donate/"{current("donate/", here)}><span class="button-label">Donate</span></a></div>
+      <div class="site-tiers">
+        <div class="cluster site-utility">
+          <a class="site-utility-link" href="{root}contact-us/">Contact</a>
+          <a class="button cc-sm cc-outline" href="{root}donate/"{current("donate/", here)}><span class="button-label">Donate</span></a>
+          <span class="cluster site-social">{social_links("cc-sm")}</span>
+        </div>
+        <nav class="shell-links site-links" id="site-links" popover aria-label="Main">
+          {"".join(links)}
+        </nav>
+      </div>
+      <button class="button shell-menu icon-button cc-ghost" type="button" popovertarget="site-links" aria-label="Menu">{icon("list")}</button>
+      <span class="site-bar" aria-hidden="true"></span>
     </header>"""
 
 
+def archive_note(page, root):
+    """Event pages are a record: say so, and where to find what's on now."""
+    if not page.get("year"):
+        return ""
+    return (f'<aside class="archive-note" aria-label="About this page"><p class="t-sm center">'
+            f'From our archive: {html.escape(page["title"])}, {page["year"]}. '
+            f'Our programs and events now live on evolve world: <a href="{WE_EVOLVE}" rel="noopener">current offerings</a> · '
+            f'<a href="{EVOLVE_LIVE}" rel="noopener">upcoming events</a> · <a href="{root}past-events/">all past events</a></p></aside>\n')
+
+
 def footer(here, root):
-    links = "".join(f'<a class="t-label" href="{root}{s}"{current(s, here)}>{label(s)}</a>' for s in FOOTER)
+    explore = ["about/", "owid-courses/", "past-events/", "global-dialogue-lab/", "contact-us/", "donate/"]
+    explore_links = "".join(f'<li><a href="{root}{s}"{current(s, here)}>{label(s)}</a></li>' for s in explore)
     return f"""<footer class="shell-foot site-foot" data-product="night" data-theme="dark">
       <div class="frame stack site-foot-body">
-        <nav class="cluster center site-foot-links" aria-label="Footer">{links}</nav>
-        <nav class="cluster center site-foot-links" aria-label="Elsewhere">
-          <a class="t-sm" href="https://www.facebook.com/oneworldindialogue" rel="noopener">Facebook</a>
-          <a class="t-sm" href="https://twitter.com/1worlddialogue" rel="noopener">X (Twitter)</a>
-          <a class="t-sm" href="https://www.linkedin.com/company/one-world-in-dialogue" rel="noopener">LinkedIn</a>
-          <a class="t-sm" href="https://radio-evolve.de/" rel="noopener">Radio evolve</a>
-          <a class="t-sm" href="https://www.evolve-world.org/" rel="noopener">evolve world</a>
-        </nav>
-        <div class="cluster center"><a class="button cc-primary" href="{root}donate/"><span class="button-label">Donate</span></a></div>
-        <div class="stack center site-foot-mark">
-          <img src="{root}assets/brand/owid-globe.png" alt="" width="48" height="48">
-          <p class="t-xs u-text-secondary">© {YEAR} One World in Dialogue, a project of <a href="https://emerge-bewusstseinskultur.de/" rel="noopener"><em>emerge bewusstseinskultur e.V.</em></a></p>
+        <div class="grid cc-fill site-foot-grid">
+          <div class="stack site-foot-brand">
+            <a href="{root}"><img src="{root}assets/brand/owid-logo-white.png" alt="One World in Dialogue" width="760" height="180"></a>
+            <p class="t-lg">co-creating a global we-space to birth a new activism</p>
+          </div>
+          <nav class="stack" aria-label="Explore">
+            <p class="t-label u-text-tertiary">Explore</p>
+            <ul class="site-foot-list" role="list">{explore_links}</ul>
+          </nav>
+          <div class="stack">
+            <p class="t-label u-text-tertiary">Now on evolve world</p>
+            <ul class="site-foot-list" role="list">
+              <li><a href="{WE_EVOLVE}" rel="noopener">Current offerings: We evolve</a></li>
+              <li><a href="{EVOLVE_LIVE}" rel="noopener">Upcoming events: evolve live</a></li>
+              <li><a href="https://www.evolve-world.org/radio-evolve" rel="noopener">Radio evolve</a></li>
+            </ul>
+            <div class="cluster site-foot-social">{social_links("cc-lg")}</div>
+          </div>
+        </div>
+        <div class="cluster site-foot-legal">
+          <p class="t-xs u-text-secondary">© {YEAR} One World in Dialogue, a project of <a href="https://emerge-bewusstseinskultur.de/" rel="noopener"><em>emerge bewusstseinskultur e.V.</em></a>, Frankfurt</p>
+          <a class="button cc-sm cc-primary" href="{root}donate/"><span class="button-label">Donate</span></a>
         </div>
       </div>
     </footer>"""
@@ -97,14 +156,15 @@ def page_html(page, body, root=None):
     root = root or root_for(slug)
     title = page["title"] if slug == "" else f'{page["title"]} · One World in Dialogue'
     desc = html.escape(page.get("description", ""), quote=True)
-    fonts = BASE_FONTS + "".join("&family=" + f.replace(" ", "+") + (":wght@400;700" if f == "Ubuntu Condensed" else "") for f in page.get("fonts", []))
-    fonts = fonts.replace("Ubuntu+Condensed:wght@400;700", "Ubuntu+Condensed")
+    fonts = BASE_FONTS + "".join("&family=" + f.replace(" ", "+") for f in page.get("fonts", []))
     scope = ""
     if page.get("scope"):
         scope = f' data-product="{page["scope"]}"' + (' data-theme="dark"' if page.get("dark") else "")
+    body = archive_note(page, root) + body
     body = body.replace("{{root}}", root)
     m = re.search(r'<img src="([^"]+)"', body)
     og = m.group(1).replace(root, "", 1) if m and m.group(1).startswith(root) else "assets/brand/owid-globe.png"
+    script = f'\n<script src="{root}site.js"></script>' if "command=" in body else ""
     return f"""<!doctype html>
 <html lang="en" data-product="owid" data-theme="light">
 <head>
@@ -139,7 +199,7 @@ def page_html(page, body, root=None):
     {footer(slug, root)}
   </div>
 </div>
-<script src="{root}vendor/trellis/settle.js"></script>
+<script src="{root}vendor/trellis/settle.js"></script>{script}
 </body>
 </html>
 """

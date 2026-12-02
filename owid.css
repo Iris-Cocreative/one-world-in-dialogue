@@ -37,8 +37,9 @@
 
     /* ---- Palette --------------------------------------------------------- */
     --seed-accent: oklch(.369 .115 311);       /* the violet rule under the logo */
-    --seed-own-gold: oklch(.716 .115 62);      /* the gold of the social icons and footer links */
-    --seed-own-sky: oklch(.605 .104 222);      /* the teal-blue of the home buttons */
+    --seed-own-gold: oklch(.77 .16 72);      /* the gold of the social icons and footer links */
+    --seed-own-sky: oklch(.605 .104 222);      /* the teal-blue of the home buttons, and the header bar's end */
+    --seed-own-orchid: oklch(.6 .19 318);      /* the header bar's start, as the old site's gradient */
     --day-depth: .012;                         /* warm paper, as the home page's ground */
 
     /* ---- Shape ----------------------------------------------------------- */
@@ -49,7 +50,7 @@
 
   /* Star-field bands: a deep violet night. */
   [data-product="night"][data-theme="dark"] {
-    --seed-accent: oklch(.716 .115 62);
+    --seed-accent: oklch(.77 .16 72);
     --seed-neutral: oklch(.34 .06 290);
     --night-lift: .02;
   }
@@ -93,7 +94,7 @@
     --seed-accent: oklch(.809 .159 96);
     --seed-accent-night: oklch(.809 .159 96);
     --seed-neutral: oklch(.32 .02 250);
-    --seed-own-ember: oklch(.716 .115 62);
+    --seed-own-ember: oklch(.77 .16 72);
     --night-lift: -.01;
   }
 }
